@@ -42,7 +42,27 @@
       </dl>
       <p class="nota">Rentabilidad = ganancia ÷ costo. Margen = ganancia ÷ precio de venta.</p>
     </section>
+ 
+<section class="card inputs" id="inventario">
+  <h2>Mi inventario</h2>
+  <label>Nombre del producto
+    <input id="producto-nombre" type="text" placeholder="Ej. Camiseta">
+  </label>
+  <label>Costo de compra
+    <input id="producto-costo" type="number" placeholder="25000">
+  </label>
+  <label>Precio de venta
+    <input id="producto-precio" type="number" placeholder="40000">
+  </label>
+  <label>Cantidad disponible
+    <input id="producto-cantidad" type="number" placeholder="10">
+  </label>
+  <button id="guardar-producto" type="button">Guardar producto</button>
+  <div id="lista-productos"></div>
+</section>
+    
   </main>
+
   
 
 <script src="app.js"></script>
