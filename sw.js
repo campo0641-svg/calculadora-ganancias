@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calculadora-ganancias-v1';
+const CACHE_NAME = 'calculadora-ganancias-v2';
 
 const ARCHIVOS = [
   './',
