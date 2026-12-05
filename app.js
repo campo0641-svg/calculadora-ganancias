@@ -190,8 +190,12 @@ vender.addEventListener('click', () => {
   alert('¡Venta registrada correctamente!');
 });
 
-      tarjeta.append(nombre, detalles, ganancia, vender, eliminar);
-    });
+      
+tarjeta.append(nombre, detalles, ganancia, vender, eliminar);
+
+lista.appendChild(tarjeta);
+});
+    
   }
 
   $('guardar-producto').addEventListener('click', () => {
