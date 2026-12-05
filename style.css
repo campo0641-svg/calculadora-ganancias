@@ -47,3 +47,34 @@ dd{font-size:1.4rem;font-weight:800;margin-top:4px}
 [data-estado=perdida] .monto,[data-estado=perdida] #rentabilidad{color:var(--loss)}
 [data-estado=perdida] #barra{background:var(--loss)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ESTILOS DEL INVENTARIO */
+#lista-productos {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.producto-guardado {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.producto-guardado button {
+  width: 100%;
+}
+
+#lista-historial {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.resumen-historial {
+  background: #DDF4EC;
+  border-radius: 14px;
+  padding: 14px;
+}
