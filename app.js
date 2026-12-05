@@ -65,7 +65,59 @@
   function guardarInventario() {
     localStorage.setItem(CLAVE_INVENTARIO, JSON.stringify(productos));
   }
+  
+// HISTORIAL DE VENTAS
+const CLAVE_HISTORIAL = 'mis-ganancias-historial';
 
+let ventas = [];
+
+try {
+  ventas = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL)) || [];
+  if (!Array.isArray(ventas)) ventas = [];
+} catch (error) {
+  ventas = [];
+}
+
+function guardarHistorial() {
+  localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(ventas));
+}
+
+function mostrarHistorial() {
+  const lista = $('lista-historial');
+  const totalVentas = $('total-ventas');
+  const totalGanancias = $('total-ganancias');
+
+  lista.innerHTML = '';
+
+  const cop = new Intl.NumberFormat('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    maximumFractionDigits: 0
+  });
+
+  const sumaVentas = ventas.reduce((suma, venta) => suma + venta.total, 0);
+  const sumaGanancias = ventas.reduce((suma, venta) => suma + venta.ganancia, 0);
+
+  totalVentas.textContent = cop.format(sumaVentas);
+  totalGanancias.textContent = cop.format(sumaGanancias);
+
+  if (ventas.length === 0) {
+    lista.textContent = 'Todavía no tienes ventas registradas.';
+    return;
+  }
+
+  ventas.forEach(venta => {
+    const elemento = document.createElement('p');
+    elemento.textContent =
+      venta.producto + ' - ' +
+      venta.cantidad + ' unidades - ' +
+      cop.format(venta.total) +
+      ' - Ganancia: ' + cop.format(venta.ganancia);
+
+    lista.appendChild(elemento);
+  });
+}
+  
   function mostrarProductos() {
     const lista = $('lista-productos');
     lista.innerHTML = '';
@@ -101,8 +153,44 @@
         mostrarProductos();
       });
 
-      tarjeta.append(nombre, detalles, ganancia, eliminar);
-      lista.appendChild(tarjeta);
+const vender = document.createElement('button');
+vender.type = 'button';
+vender.textContent = 'Registrar venta';
+
+vender.addEventListener('click', () => {
+  const cantidadVenta = Number(
+    prompt('¿Cuántas unidades deseas vender?')
+  );
+
+  if (!Number.isInteger(cantidadVenta) || cantidadVenta <= 0) {
+    alert('Ingresa una cantidad válida.');
+    return;
+  }
+
+  if (cantidadVenta > producto.cantidad) {
+    alert('No tienes suficientes unidades disponibles.');
+    return;
+  }
+
+  producto.cantidad -= cantidadVenta;
+
+  ventas.push({
+    producto: producto.nombre,
+    cantidad: cantidadVenta,
+    total: producto.precio * cantidadVenta,
+    ganancia: (producto.precio - producto.costo) * cantidadVenta,
+    fecha: new Date().toLocaleString('es-CO')
+  });
+
+  guardarInventario();
+  guardarHistorial();
+  mostrarProductos();
+  mostrarHistorial();
+
+  alert('¡Venta registrada correctamente!');
+});
+
+      tarjeta.append(nombre, detalles, ganancia, vender, eliminar);
     });
   }
 
@@ -140,4 +228,7 @@
 
   calcular();
   mostrarProductos();
-})();
+  mostrarHistorial();
+  })();
+
+
